@@ -11,15 +11,15 @@ export default function Screen({ title, eyebrow, onClose, children, footer }) {
   return (
     <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }]}>
       <View style={styles.head}>
-        <View style={{ flex: 1 }}>
-          {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
-          <Text style={styles.title}>{title}</Text>
-        </View>
         {onClose ? (
-          <Pressable accessibilityLabel="Close" onPress={onClose} style={styles.closeBtn} hitSlop={10}>
-            <I.Plus size={18} color={colors.text2} style={{ transform: [{ rotate: '45deg' }] }} />
+          <Pressable accessibilityLabel="Back" onPress={onClose} style={styles.closeBtn}>
+            <I.Chevron size={20} color={colors.text2} style={{ transform: [{ rotate: '180deg' }] }} />
           </Pressable>
         ) : null}
+        <View style={{ flex: 1 }}>
+          <Text style={styles.title} numberOfLines={1}>{title}</Text>
+          {eyebrow ? <Text style={styles.eyebrow} numberOfLines={1}>{eyebrow}</Text> : null}
+        </View>
       </View>
       <View style={styles.body}>{children}</View>
       {footer ? <View style={styles.footer}>{footer}</View> : null}
@@ -29,10 +29,10 @@ export default function Screen({ title, eyebrow, onClose, children, footer }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.screen },
-  head: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 20, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.divider },
-  eyebrow: { color: colors.crimsonText, fontSize: 10.5, letterSpacing: 1.4, textTransform: 'uppercase', marginBottom: 3 },
-  title: { color: colors.text, fontSize: 20, fontWeight: '700' },
-  closeBtn: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.hairline, alignItems: 'center', justifyContent: 'center' },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.divider, minHeight: 64 },
+  eyebrow: { color: colors.muted, fontSize: 11.5, marginTop: 2 },
+  title: { color: colors.text, fontSize: 17, fontWeight: '800' },
+  closeBtn: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   body: { flex: 1 },
   footer: { borderTopWidth: 1, borderTopColor: colors.divider, paddingHorizontal: 20, paddingTop: 10 },
 });

@@ -17,7 +17,7 @@ export default function AccountScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.detail}>
         <View style={styles.mark}><I.User size={25} color={colors.dim} /></View>
         <Text style={styles.title}>{authed ? user.email || 'Your account' : 'Keep your cricket with you'}</Text>
-        <Text style={styles.lede}>{authed ? 'Your follows and saved records are linked to this account.' : 'Sign in with Google or email to link your follows and saved records. Guest use remains available on this device.'}</Text>
+        <Text style={styles.lede}>{authed ? 'Your follows and saved records are linked to this account.' : 'Sign in with email to link your follows and saved records. Guest use remains available on this device.'}</Text>
         {authed ? (
           <Pressable style={[styles.secondaryBtn, styles.danger]} onPress={() => navigation.navigate('ConfirmSignOut')}>
             <Text style={[styles.secondaryText, styles.dangerText]}>Sign out</Text>
@@ -76,9 +76,9 @@ const styles = StyleSheet.create({
   lede: { color: colors.muted, fontSize: 13.5, lineHeight: 19 },
   secondaryBtn: { alignItems: 'center', borderWidth: 1, borderColor: colors.hairline, borderRadius: radius, paddingVertical: 12 },
   secondaryText: { color: colors.text2, fontSize: 13.5, fontWeight: '600' },
-  danger: { borderColor: '#57202A' },
-  dangerText: { color: colors.crimsonText },
+  danger: { borderColor: colors.border },
+  dangerText: { color: colors.live },
   textAction: { color: colors.crimsonText, fontSize: 12.5, textAlign: 'center', paddingVertical: 6 },
-  formError: { color: colors.crimsonText, fontSize: 12.5 },
+  formError: { color: colors.live, fontSize: 12.5 },
   confirmRow: { flexDirection: 'row', gap: 10 },
 });

@@ -3,11 +3,12 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 import Svg, { Circle, G, Rect } from 'react-native-svg';
+import { colors } from '../theme.js';
 
 const AnimatedG = Animated.createAnimatedComponent(G);
 
 // state: 'idle' | 'listening' | 'thinking' | 'speaking'
-export default function CueMark({ size = 34, state = 'idle', color = '#ED1725', animated = false }) {
+export default function CueMark({ size = 34, state = 'idle', color = colors.accent, animated = false }) {
   const left = useRef(new Animated.Value(0)).current;
   const right = useRef(new Animated.Value(0)).current;
 

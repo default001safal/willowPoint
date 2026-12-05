@@ -37,7 +37,7 @@ export default function ProfileScreen({ prefs, navigation }) {
       <View style={styles.idcard}>
         <View style={styles.avatar}><I.User size={24} color={colors.dim} /></View>
         <View style={{ flex: 1 }}>
-          <Text style={styles.idName}>Cricket fan</Text>
+        <Text style={styles.idName}>Your cricket</Text>
           <Text style={styles.idMeta}>{authed ? user.email || 'Signed-in account' : `Following ${followedTopics} current ${followedTopics === 1 ? 'topic' : 'topics'} · this device`}</Text>
         </View>
         <Pressable style={styles.authBtn} onPress={() => navigation.navigate('Account')}>
@@ -106,14 +106,14 @@ export default function ProfileScreen({ prefs, navigation }) {
       </View>
 
       <View>
-        <SectionHead title="Settings" />
+        <SectionHead title="App details" />
         <View style={styles.setrow}><Text style={styles.sl}>Time zone</Text><Text style={styles.sr}>Nepal (NPT)</Text></View>
         <View style={styles.setrow}><Text style={styles.sl}>Language</Text><Text style={styles.sr}>English</Text></View>
         <View style={styles.setrow}><Text style={styles.sl}>Preferences</Text><Text style={styles.sr}>{synced ? 'Synced' : 'Saved on this device'}</Text></View>
       </View>
 
       <View style={styles.foot}>
-        <Text style={styles.footTag}>Your cricket, closer.</Text>
+        <Text style={styles.footTag}>Cricket starts here.</Text>
         <Text style={styles.footSmall}>made for nepali fans</Text>
       </View>
     </ScrollView>
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   emptySaved: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.hairline, borderRadius: radius, padding: 14 },
   teams: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   teamPill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: colors.hairline, borderRadius: 15, paddingHorizontal: 11, paddingVertical: 6, backgroundColor: colors.surface },
-  teamPillOn: { borderColor: colors.crimson, backgroundColor: '#221114' },
+  teamPillOn: { borderColor: colors.crimson, backgroundColor: colors.accentTint },
   ind: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.borderStrong },
   indOn: { backgroundColor: colors.crimson },
   teamPillText: { color: colors.muted, fontSize: 12.5 },

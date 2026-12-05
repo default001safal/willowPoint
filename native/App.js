@@ -26,7 +26,6 @@ import SourceScreen from './src/screens/SourceScreen.js';
 import Onboarding, { useNeedsOnboarding } from './src/components/Onboarding.js';
 import Splash from './src/components/Splash.js';
 import CrashBoundary from './src/components/CrashBoundary.js';
-import { useAppFonts, applyLoadedFamilies } from './src/lib/fonts.js';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -102,12 +101,14 @@ function Tabs({ prefs }) {
         tabBarStyle: { backgroundColor: colors.canvas, borderTopColor: colors.divider },
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.dim,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarItemStyle: { paddingTop: 5, minHeight: 54 },
       }}
     >
       <Tab.Screen name="HomeTab" options={{ title: 'Home', tabBarIcon: ({ color, focused }) => <I.Home size={22} color={color} sw={focused ? 1.9 : 1.6} /> }}>
         {(props) => <HomeStack {...props} prefs={prefs} />}
       </Tab.Screen>
-      <Tab.Screen name="DiscoverTab" options={{ title: 'Discover', tabBarIcon: ({ color, focused }) => <I.Compass size={22} color={color} sw={focused ? 1.9 : 1.6} /> }}>
+      <Tab.Screen name="DiscoverTab" options={{ title: 'Matches', tabBarIcon: ({ color, focused }) => <I.CricketBall size={22} color={color} sw={focused ? 1.9 : 1.6} /> }}>
         {(props) => <DiscoverStack {...props} prefs={prefs} />}
       </Tab.Screen>
       <Tab.Screen name="CueTab" options={{ title: 'Cue', tabBarIcon: ({ color }) => <CueMark size={24} color={color === colors.text ? colors.crimson : colors.dim} /> }}>
@@ -133,21 +134,19 @@ function Shell() {
         </NavigationContainer>
         {splash && <Splash onDone={() => setSplash(false)} />}
         {needsOnboarding && !splash && <Onboarding prefs={prefs} onDone={markOnboarded} />}
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
       </View>
     </PrefsContext.Provider>
   );
 }
 
 export default function App() {
-  const [fontsReady] = useAppFonts();
-  if (fontsReady) applyLoadedFamilies();
   return (
     <CrashBoundary>
       <SafeAreaProvider>
         <ContentProvider>
           <CueChatProvider>
-            {fontsReady ? <Shell /> : <View style={{ flex: 1, backgroundColor: colors.canvas }} />}
+            <Shell />
           </CueChatProvider>
         </ContentProvider>
       </SafeAreaProvider>

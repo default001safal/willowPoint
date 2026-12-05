@@ -135,6 +135,6 @@ const styles = StyleSheet.create({
   emailSubmitText: { color: '#FFF', fontSize: 14, fontWeight: '700' },
   modeBtn: { paddingVertical: 6, alignItems: 'center' },
   modeText: { color: colors.crimsonText, fontSize: 12.5 },
-  formError: { color: colors.crimsonText, fontSize: 12.5, lineHeight: 17 },
+  formError: { color: colors.live, fontSize: 12.5, lineHeight: 17 },
   disabled: { opacity: 0.5 },
 });

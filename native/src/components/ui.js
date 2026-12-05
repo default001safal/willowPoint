@@ -1,7 +1,8 @@
 // Shared UI atoms — same structure and labels as the web app.
 import React from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Text from './T.js';
+import BrandMark from './BrandMark.js';
 import { colors, radius } from '../theme.js';
 import * as I from './Icons.js';
 
@@ -59,7 +60,7 @@ export function ScreenMasthead({ onProfile, label }) {
   return (
     <View>
       <View style={styles.homeTop}>
-        <Image source={require('../../assets/logo-light.png')} style={styles.logo} resizeMode="contain" accessibilityLabel="willowPoint" />
+        <BrandMark size={22} />
         {onProfile ? (
           <Pressable accessibilityLabel="Open your profile" onPress={onProfile} style={styles.avatarBtn}>
             <I.User size={19} color={colors.dim} />
@@ -72,15 +73,14 @@ export function ScreenMasthead({ onProfile, label }) {
 }
 
 const styles = StyleSheet.create({
-  sec: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, marginBottom: 10 },
+  sec: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 25, marginBottom: 11, minHeight: 42 },
   secLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   secSide: { flexDirection: 'row', alignItems: 'center' },
   label: { color: colors.faint, fontSize: 11, letterSpacing: 1.2, textTransform: 'uppercase' },
-  labelBright: { color: colors.text2, fontSize: 11, letterSpacing: 1.2, textTransform: 'uppercase' },
+  labelBright: { color: colors.text, fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
   saveBtn: { padding: 6 },
   divider: { height: 1, backgroundColor: colors.divider, marginVertical: 14 },
-  homeTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 36, marginBottom: 6 },
-  logo: { height: 31, width: 140 },
+  homeTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, marginBottom: 6, marginTop: 8 },
   topRule: { height: 1, backgroundColor: colors.divider, marginTop: 6 },
-  avatarBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.hairline, borderRadius: 19, color: colors.dim },
+  avatarBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.hairline, borderRadius: 24, backgroundColor: colors.surface },
 });

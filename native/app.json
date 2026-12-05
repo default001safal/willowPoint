@@ -5,10 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "willowpoint",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0C0C0C",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F5EF",
     "splash": {
-      "backgroundColor": "#0C0C0C",
+      "backgroundColor": "#F7F5EF",
       "resizeMode": "contain"
     },
     "ios": {
@@ -20,7 +21,11 @@
     },
     "android": {
       "package": "com.willowpoint.app",
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#176C50"
+      }
     },
     "updates": {
       "url": "https://u.expo.dev/9e09bc0c-df15-4a7d-8c61-811025dbb8b3",

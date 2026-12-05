@@ -1,8 +1,9 @@
-// Four-step onboarding — identical flow and copy to the web app.
+// Four-step native onboarding.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Text, { TextInput } from './T.js';
+import BrandMark from './BrandMark.js';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius, type } from '../theme.js';
 import * as I from './Icons.js';
@@ -20,7 +21,7 @@ const roman = (index) => ROMAN[index] || String(index + 1);
 
 const FEATURES = [
   'Live scores, double-verified',
-  'Every fixture, in Nepal time',
+  'Confirmed fixtures, in Nepal time',
   'Ask Cue — matches and fixtures',
 ];
 
@@ -86,7 +87,7 @@ export default function Onboarding({ prefs, onDone }) {
         <View style={styles.topLeft}>
           {step === 0
             ? <Text style={styles.date}>{todayStamp()}</Text>
-            : <Image source={require('../../assets/logo-light.png')} style={styles.obLogo} resizeMode="contain" />}
+            : <BrandMark size={21} />}
         </View>
         {step > 0 && (
           <Pressable accessibilityLabel="Back" onPress={() => setStep(step - 1)} style={styles.backBtn}>
@@ -95,10 +96,10 @@ export default function Onboarding({ prefs, onDone }) {
         )}
       </View>
 
-      <View style={styles.body} key={step}>
+      <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled" key={step}>
         {step === 0 && (
           <View>
-            <Image source={require('../../assets/logo-light.png')} style={styles.obMark} resizeMode="contain" />
+            <BrandMark size={28} />
             <Text style={styles.title}>Namaskar<Text style={styles.dot}>.</Text></Text>
             <Text style={styles.sub}>Welcome to willowPoint</Text>
             <View style={styles.features}>
@@ -145,7 +146,7 @@ export default function Onboarding({ prefs, onDone }) {
                   <Text style={styles.numl}>{roman(tileCount)}</Text>
                   <View style={styles.tileText}>
                     <Text style={styles.tileTitle}>Other</Text>
-                    <Text style={styles.tileSmall}>anything else — cue sorts it</Text>
+                    <Text style={styles.tileSmall}>add another team or competition</Text>
                   </View>
                   <View style={[styles.check, !!otherText.trim() && styles.checkOn]}>{otherText.trim() ? <I.Check size={13} color={colors.crimsonText} sw={2.4} /> : null}</View>
                 </Pressable>
@@ -170,7 +171,7 @@ export default function Onboarding({ prefs, onDone }) {
         {step === 2 && (
           <View>
             <Text style={styles.title}>Sign <Text style={styles.span}>in</Text></Text>
-            <Text style={styles.sub}>Sync your follows, saved matches and Cue chats across devices.</Text>
+            <Text style={styles.sub}>Sync your follows and saved matches across devices.</Text>
             <AuthControls onSuccess={() => setStep(3)} compact />
           </View>
         )}
@@ -178,7 +179,7 @@ export default function Onboarding({ prefs, onDone }) {
         {step === 3 && (
           <View>
             <Text style={styles.title}>You’re <Text style={styles.span}>all set</Text></Text>
-            <Text style={styles.sub}>Your picks shape what you follow. Change them any time in Profile.</Text>
+            <Text style={styles.sub}>We’ll bring covered matches for your picks closer. Change them any time in Profile.</Text>
             <View style={styles.card}>
               {user && !user.isAnonymous && (
                 <View style={styles.row}>
@@ -193,7 +194,7 @@ export default function Onboarding({ prefs, onDone }) {
                 <I.Check size={17} color={colors.text2} />
                 <View style={styles.rowTx}>
                   <Text style={styles.rowB}>Following {followCount} {followCount === 1 ? 'topic' : 'topics'}</Text>
-                  <Text style={styles.rowS}>See them in Discover and Profile</Text>
+                  <Text style={styles.rowS}>Manage them in Profile</Text>
                 </View>
               </View>
               <View style={styles.row}>
@@ -208,15 +209,15 @@ export default function Onboarding({ prefs, onDone }) {
                 <View key={name} style={styles.row}>
                   <CueMark size={17} />
                   <View style={styles.rowTx}>
-                    <Text style={styles.rowB}>Cue logged “{name}” as a follow</Text>
-                    <Text style={styles.rowS}>parsed from your input</Text>
+                    <Text style={styles.rowB}>Following “{name}”</Text>
+                    <Text style={styles.rowS}>You can change this in Profile.</Text>
                   </View>
                 </View>
               ))}
             </View>
           </View>
         )}
-      </View>
+      </ScrollView>
 
       <View style={styles.foot}>
         <View style={styles.dots}>
@@ -242,29 +243,28 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 34 },
   topLeft: { justifyContent: 'center' },
   date: { color: colors.faint, fontSize: 9.5, letterSpacing: 2, fontFamily: type.mono },
-  obLogo: { height: 19, width: 110 },
-  backBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: colors.hairline, alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   backText: { color: colors.text2, fontSize: 14 },
-  body: { flex: 1, paddingTop: 18 },
-  obMark: { height: 68, width: 220, marginBottom: 26, alignSelf: 'flex-start' },
+  body: { flex: 1 },
+  bodyContent: { flexGrow: 1, paddingTop: 18, paddingBottom: 18 },
   title: { color: colors.text, fontSize: 34, letterSpacing: 0.3, marginBottom: 8 },
   dot: { color: colors.crimson },
   span: { color: colors.crimsonText },
   sub: { color: colors.muted, fontSize: 14, maxWidth: 300, marginBottom: 36 },
   features: { gap: 10 },
   featureRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  num: { color: colors.faint, fontSize: 14, fontFamily: type.serif, minWidth: 30 },
-  numl: { color: colors.faint, fontSize: 12, fontFamily: type.serif, minWidth: 26 },
+  num: { color: colors.faint, fontSize: 14, minWidth: 30 },
+  numl: { color: colors.faint, fontSize: 12, minWidth: 26 },
   featureText: { color: colors.text2, fontSize: 13.5 },
   tiles: { gap: 3, marginTop: 4 },
   tile: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11.5, paddingHorizontal: 2, borderBottomWidth: 1, borderBottomColor: colors.divider },
-  tileOn: { borderBottomColor: '#3A2326' },
+  tileOn: { borderBottomColor: colors.border },
   tileText: { flex: 1 },
   tileTitle: { color: colors.dim, fontSize: 15.5, fontWeight: '600' },
   tileTitleOn: { color: colors.text },
   tileSmall: { color: colors.faint, fontSize: 11, marginTop: 1 },
   check: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, borderColor: colors.hairline, alignItems: 'center', justifyContent: 'center' },
-  checkOn: { borderColor: colors.crimson, backgroundColor: '#221114' },
+  checkOn: { borderColor: colors.crimson, backgroundColor: colors.accentTint },
   otherInput: { marginLeft: 39, borderBottomWidth: 1, borderBottomColor: colors.crimson, color: colors.text, fontSize: 14, paddingVertical: 8, width: '100%' },
   empty: { color: colors.muted, fontSize: 13, lineHeight: 18 },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.hairline, borderRadius: radius, paddingHorizontal: 14 },
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   dotOn: { backgroundColor: colors.crimson },
   cta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch', backgroundColor: colors.crimson, borderRadius: radius, paddingVertical: 14 },
   ctaText: { color: '#FFF', fontSize: 14.5, fontWeight: '700' },
-  guestBtn: { paddingVertical: 8 },
+  guestBtn: { minHeight: 48, justifyContent: 'center' },
   guestText: { color: colors.muted, fontSize: 13 },
   disabled: { opacity: 0.45 },
 });

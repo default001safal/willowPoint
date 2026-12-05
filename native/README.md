@@ -1,65 +1,31 @@
-# willowPoint — React Native app
+# willowPoint native
 
-Native port of willowPoint (Android first, iOS next). Same Firebase backend and
-Cue proxy as the web app; no mock data, everything dynamic.
+The Android-first Expo app is the primary willowPoint product. Home is the matchday snapshot; Matches opens live scores, fixtures, recent results, sourced news, and current series; Cue and You have dedicated tabs. It uses the same Firestore records and Cue proxy as the web companion, with no demo scores.
 
-## Layout
-
-- `index.js` / `App.js` — entry point, navigation container, auth gate, onboarding gate.
-- `src/theme.js` — ebony/crimson/serif design tokens.
-- `src/lib/` — data + logic layer: firebase client, content listeners, Cue chat
-  engine + proxy, search/selectors/stat cards/innings/live/story/fixtures/cue answers.
-- `src/components/` — CueMark mascot, TeamMark flags, live cards, onboarding, auth.
-- `src/screens/` — Home, Discover, Cue chat + Cue answer, Search + Search assist,
-  Record detail, Saved, Profile, Account, Source.
-- `assets/` — generated binary artifacts (see below). `assets/regen.sh` rebuilds them.
-- `app.json` / `eas.json` / `package.json` — Expo SDK 54 config; `preview` profile
-  produces an APK, `production` produces an AAB for Play.
-
-## Generated artifacts (not committed as binaries)
-
-Binary blobs don't round-trip through the git tooling used for this repo, so the
-derived artifacts live only as outputs of `assets/regen.sh`:
-
-| Artifact                        | Source                                    |
-| ------------------------------- | ----------------------------------------- |
-| `assets/flags/*.png`            | `public/flags/*.svg` (rendered 96x96)     |
-| `assets/logo-light.png`         | `public/logo-light.png` (copied verbatim) |
-| `package-lock.json`             | `package.json` (pinned: `npx npm@10.8.2 install --package-lock-only` — must match the EAS builder's npm or `npm ci` fails on optional peers) |
-
-Rebuild them after a fresh clone:
-
-```bash
-bash native/assets/regen.sh
-```
-
-## Configuration
-
-Environment variables (all optional; Firestore `config/teamLogos` and
-`config/feed` are the dynamic source of truth):
-
-- `EXPO_PUBLIC_FIREBASE_*` — override the built-in Firebase client config.
-- `EXPO_PUBLIC_CUE_PROXY_URL` — Cue proxy (defaults to the Cloudflare Worker).
-- `EXPO_PUBLIC_GOOGLE_CLIENT_ID` — native Google sign-in client ID.
-
-Google sign-in additionally requires `extra.googleClientId` in `app.json` (or the
-env var above). Until it is set, the Google button stays hidden by design; email /
-password and anonymous auth work out of the box.
-
-## Running
+## Run locally
 
 ```bash
 cd native
-npm install
-npm start            # Expo dev server
+npm ci
+npm start
 ```
 
-EAS builds (project `@willowpoint/willowpoint`):
+The native assets and lockfile are committed. `assets/regen.sh` can regenerate the flag and app icon PNGs from their sources if the artwork changes. The app no longer downloads a font at startup.
+
+To validate the Android JavaScript bundle:
 
 ```bash
-eas build --profile preview    # APK, installable directly on Android
-eas build --profile production # AAB for Google Play
+npx expo export --platform android
 ```
 
-iOS builds require Apple Developer credentials (Apple ID with App Store Connect
-access, or an App Store Connect API key) that only the account owner can provide.
+The bundling check does not replace an install on a device. Verify onboarding, guest persistence, navigation, live/no-live/unavailable states, and accessible text scaling on an Android device before release.
+
+## Configuration
+
+- `EXPO_PUBLIC_FIREBASE_*` can override the built-in public Firebase client configuration.
+- `EXPO_PUBLIC_CUE_PROXY_URL` can override the Cloudflare Cue proxy URL.
+- Native Google sign-in remains hidden until `extra.googleClientId` in `app.json` or `EXPO_PUBLIC_GOOGLE_CLIENT_ID` is configured. Email/password and guest access remain available.
+
+The Expo project is `@willowpoint/willowpoint`. `eas build --profile preview` produces an Android APK; `eas build --profile production` produces an AAB. iOS builds need owner-provided Apple credentials.
+
+The web Hosting workflow does not release a native binary. Proposed native changes run an Android bundle check in GitHub Actions; a device review and an EAS build are separate release steps.

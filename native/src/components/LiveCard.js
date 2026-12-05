@@ -170,7 +170,7 @@ export function TextLink({ onPress, children }) {
 }
 
 const styles = StyleSheet.create({
-  pulse: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.crimson },
+  pulse: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.live },
   storyNav: { flexDirection: 'row', gap: 6 },
   navBtn: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.hairline, borderRadius: 15 },
   seclink: { color: colors.crimsonText, fontSize: 12.5 },
@@ -192,10 +192,10 @@ const styles = StyleSheet.create({
   ovbar: { flexDirection: 'row', gap: 2, flex: 1 },
   ovSeg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.surface2 },
   ovSegDone: { backgroundColor: colors.borderStrong },
-  ovSegNow: { backgroundColor: colors.crimson },
+  ovSegNow: { backgroundColor: colors.live },
   ovbarLabel: { color: colors.faint, fontSize: 11, fontVariant: ['tabular-nums'] },
   liveNeed: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  need: { color: colors.crimsonText, fontSize: 12.5, fontWeight: '600' },
+  need: { color: colors.live, fontSize: 12.5, fontWeight: '600' },
   rates: { color: colors.faint, fontSize: 11 },
   detailBoard: { padding: 14, gap: 6, borderTopWidth: 1, borderTopColor: colors.divider },
   miniRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },

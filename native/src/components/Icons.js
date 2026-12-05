@@ -1,8 +1,9 @@
 // Native icon set — same strokes and weights as the web app.
 import React from 'react';
 import Svg, { Circle, G, Path, Polyline, Rect } from 'react-native-svg';
+import { colors } from '../theme.js';
 
-const wrap = (children) => function Icon({ size = 22, color = '#A3A3A3', sw = 1.7, filled = false, style }) {
+const wrap = (children) => function Icon({ size = 22, color = colors.dim, sw = 1.7, filled = false, style }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none"
       stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" style={style}>

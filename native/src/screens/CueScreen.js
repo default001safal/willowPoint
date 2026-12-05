@@ -108,7 +108,7 @@ export default function CueScreen({ navigation }) {
         <CueMark size={34} state={busy ? 'thinking' : 'idle'} animated />
         <Text style={styles.cueH}>Ask <Text style={styles.cueEm}>Cue</Text></Text>
       </View>
-      <Text style={styles.cueSub}>Fixtures, results, stories — answered with sources.</Text>
+      <Text style={styles.cueSub}>Ask about the cricket covered in willowPoint right now.</Text>
       <View style={styles.cueSugg}>
         {prompts.map((prompt) => (
           <Pressable key={prompt.id} style={styles.chip} onPress={() => navigation.navigate('CueAnswer', { question: prompt.title })}>
@@ -119,7 +119,7 @@ export default function CueScreen({ navigation }) {
       </View>
       <View style={styles.principles}>
         <Text style={styles.principle}><I.Check size={13} color={colors.faint} /> Current records</Text>
-        <Text style={styles.principle}><I.Check size={13} color={colors.faint} /> Visible sources</Text>
+        <Text style={styles.principle}><I.Check size={13} color={colors.faint} /> Source-backed coverage</Text>
         <Text style={styles.principle}><I.Check size={13} color={colors.faint} /> Honest when unavailable</Text>
       </View>
       {!answerOpen && <CueComposer />}
@@ -130,12 +130,12 @@ export default function CueScreen({ navigation }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.screen },
   content: { paddingHorizontal: 20 },
-  cueHero: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18 },
-  cueH: { color: colors.text, fontSize: 20, fontWeight: '700' },
-  cueEm: { color: colors.crimsonText, fontStyle: 'italic' },
+  cueHero: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 24 },
+  cueH: { color: colors.text, fontSize: 29, fontWeight: '800', letterSpacing: -0.6 },
+  cueEm: { color: colors.accent },
   cueSub: { color: colors.muted, fontSize: 13.5, marginTop: 8, marginBottom: 20, textAlign: 'left' },
   cueSugg: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#57202A', borderRadius: 15, paddingHorizontal: 11, paddingVertical: 7, backgroundColor: '#1E1214' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingHorizontal: 14, minHeight: 48, backgroundColor: colors.surface },
   chipText: { color: colors.crimsonText, fontSize: 12.5, flexShrink: 1 },
   principles: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 16 },
   principle: { color: colors.faint, fontSize: 11.5 },
@@ -146,14 +146,14 @@ const styles = StyleSheet.create({
   textarea: { color: colors.text, fontSize: 14.5, minHeight: 44, textAlignVertical: 'top' },
   cueBoxBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   composerHint: { color: colors.faint, fontSize: 11, flex: 1, marginRight: 10 },
-  cueSend: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.crimson, alignItems: 'center', justifyContent: 'center' },
+  cueSend: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   disabled: { opacity: 0.45 },
   conversation: { padding: 20, gap: 16 },
   question: { gap: 4 },
   questionLabel: { color: colors.faint, fontSize: 10.5, letterSpacing: 1, textTransform: 'uppercase' },
   questionText: { color: colors.text, fontSize: 17, fontWeight: '600', lineHeight: 23 },
   response: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.hairline, borderRadius: radius, padding: 14, gap: 8 },
-  responseError: { borderColor: '#57202A' },
+  responseError: { borderColor: colors.border },
   responseLabel: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   responseLabelText: { color: colors.crimsonText, fontSize: 11, letterSpacing: 1.2, textTransform: 'uppercase', fontWeight: '700' },
   responseText: { color: colors.text2, fontSize: 14, lineHeight: 21 },

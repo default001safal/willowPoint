@@ -1,8 +1,9 @@
 // Launch splash: logo, tagline and a thin loading bar.
 // Stays until the first content arrives (at least 900ms so it doesn't flash, at most 2.5s).
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Image, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import Text from './T.js';
+import BrandMark from './BrandMark.js';
 import { colors } from '../theme.js';
 import { useContent } from '../lib/content.js';
 
@@ -29,8 +30,8 @@ export default function Splash({ onDone }) {
 
   return (
     <View style={styles.root} accessibilityLabel="Loading willowPoint">
-      <Image source={require('../../assets/logo-light.png')} style={styles.logo} resizeMode="contain" />
-      <Text style={styles.tag}>Your cricket, closer.</Text>
+      <BrandMark size={35} />
+      <Text style={styles.tag}>Cricket starts here.</Text>
       <View style={styles.bar}><Animated.View style={[styles.barFill, { width }]} /></View>
     </View>
   );
@@ -38,7 +39,6 @@ export default function Splash({ onDone }) {
 
 const styles = StyleSheet.create({
   root: { ...StyleSheet.absoluteFillObject, backgroundColor: colors.canvas, alignItems: 'center', justifyContent: 'center', gap: 14, zIndex: 40 },
-  logo: { height: 52, width: 220 },
   tag: { color: colors.muted, fontSize: 12.5, letterSpacing: 0.5 },
   bar: { width: 120, height: 2, backgroundColor: colors.surface2, borderRadius: 1, overflow: 'hidden', marginTop: 8 },
   barFill: { height: 2, backgroundColor: colors.crimson },

@@ -15,6 +15,9 @@ import {
   signOut as firebaseSignOut,
 } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
+import { Platform } from 'react-native';
 
 const config = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY || 'AIzaSyDbWwOYpV56bVUmofjyWJ8iQXGmscdziOo',
@@ -27,7 +30,11 @@ const config = {
 
 export const app = initializeApp(config);
 export const db = getFirestore(app);
-export const auth = getAuth(app);
+// Keep the guest UID and linked account across app restarts. Without native
+// persistence, saved records appear to disappear on every fresh launch.
+export const auth = Platform.OS === 'web' ? getAuth(app) : initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 
 export function watchUser(callback) {
   return onAuthStateChanged(auth, (user) => {

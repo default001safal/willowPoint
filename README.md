@@ -1,6 +1,6 @@
 # willowPoint
 
-A mobile-first, Nepal-first cricket companion built with React, Vite, Firebase Auth, Firestore, and Hosting. Home, Discover, Cue, and Profile all render current Firestore records; there is no mock-data or demo-score mode.
+A Nepal-first cricket app. The Android-first Expo app in `native/` is the primary experience; the React/Vite website is a separate companion. Both use Firebase Auth and current Firestore records. There is no mock-data or demo-score mode.
 
 ## Local verification
 

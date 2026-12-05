@@ -9,6 +9,9 @@ import {
   searchRecords,
 } from '../src/lib/search.js';
 
+// Search uses the wall clock for kickoff checks; keep the fixture ahead of it.
+const nextFixtureDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 const content = {
   today: '2026-12-01',
   competitions: ['Harbor Series', 'Continental Cup'],
@@ -20,7 +23,7 @@ const content = {
     bowling: { name: 'Northern Stars', runs: 118, wickets: 9, overs: '20' },
   }],
   fixtures: [
-    { id: 'fixture-next', title: 'Harbor Kings v Northern Stars', competition: 'Harbor Series', date: '2026-12-04', time: '09:15', venue: 'North Harbor' },
+    { id: 'fixture-next', title: 'Harbor Kings v Northern Stars', competition: 'Harbor Series', date: nextFixtureDate, time: '09:15', venue: 'North Harbor' },
     { id: 'fixture-old', title: 'Old Kings v Old Stars', competition: 'Harbor Series', date: '2026-11-01', time: '09:15', venue: 'Old Ground' },
   ],
   events: [
